@@ -144,6 +144,9 @@
     <ClInclude Include="src\Reptile\Renderer\Buffer.h">
       <Filter>src\Reptile\Renderer</Filter>
     </ClInclude>
+    <ClInclude Include="src\Reptile\Renderer\Camera.h">
+      <Filter>src\Reptile\Renderer</Filter>
+    </ClInclude>
     <ClInclude Include="src\Reptile\Renderer\Framebuffer.h">
       <Filter>src\Reptile\Renderer</Filter>
     </ClInclude>
@@ -178,6 +181,9 @@
       <Filter>src\Reptile\Renderer</Filter>
     </ClInclude>
     <ClInclude Include="src\Reptile\Scene\Components.h">
+      <Filter>src\Reptile\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Reptile\Scene\Entity.h">
       <Filter>src\Reptile\Scene</Filter>
     </ClInclude>
     <ClInclude Include="src\Reptile\Scene\Scene.h">
@@ -1437,20 +1443,7 @@
     <ClInclude Include="vendor\stb_image\stb_image.h">
       <Filter>vendor\stb_image</Filter>
     </ClInclude>
-<<<<<<< HEAD
-<<<<<<< HEAD
-    <ClInclude Include="src\Reptile\Scene\Entity.h" />
-    <ClInclude Include="src\Reptile\Renderer\Camera.h" />
-=======
-    <ClInclude Include="src\Reptile\Scene\Entity.h">
-      <Filter>src\Reptile\Scene</Filter>
-    </ClInclude>
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
-=======
-    <ClInclude Include="src\Reptile\Scene\Entity.h">
-      <Filter>src\Reptile\Scene</Filter>
-    </ClInclude>
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
+    <ClInclude Include="src\Reptile\Scene\SceneCamera.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Platform\OpenGL\OpenGLBuffer.cpp">
@@ -1534,6 +1527,9 @@
     <ClCompile Include="src\Reptile\Renderer\VertexArray.cpp">
       <Filter>src\Reptile\Renderer</Filter>
     </ClCompile>
+    <ClCompile Include="src\Reptile\Scene\Entity.cpp">
+      <Filter>src\Reptile\Scene</Filter>
+    </ClCompile>
     <ClCompile Include="src\Reptile\Scene\Scene.cpp">
       <Filter>src\Reptile\Scene</Filter>
     </ClCompile>
@@ -1543,18 +1539,6 @@
     <ClCompile Include="vendor\stb_image\stb_image.cpp">
       <Filter>vendor\stb_image</Filter>
     </ClCompile>
-<<<<<<< HEAD
-<<<<<<< HEAD
-    <ClCompile Include="src\Reptile\Scene\Entity.cpp" />
-=======
-    <ClCompile Include="src\Reptile\Scene\Entity.cpp">
-      <Filter>src\Reptile\Scene</Filter>
-    </ClCompile>
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
-=======
-    <ClCompile Include="src\Reptile\Scene\Entity.cpp">
-      <Filter>src\Reptile\Scene</Filter>
-    </ClCompile>
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
+    <ClCompile Include="src\Reptile\Scene\SceneCamera.cpp" />
   </ItemGroup>
 </Project>

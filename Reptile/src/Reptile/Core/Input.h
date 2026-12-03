@@ -4,7 +4,7 @@
 
 namespace Reptile {
 
-	class REPTILE_API Input
+	class Input
 	{
 	
 	public:

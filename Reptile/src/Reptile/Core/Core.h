@@ -1,29 +1,68 @@
 #pragma once
 
 #include<memory>
-
-#ifdef RP_PLATFORM_WINDOWS//只适用于windows
-
-#if RP_DYNAMIC_LINK
-	#ifdef RP_BUILD_DLL//我们要构建这个DLL
-		#define REPTILE_API __declspec(dllexport)//这个在reptile里
-	#else
-		#define REPTILE_API __declspec(dllimport)//这个在Sandbox里调用,不用在C++设置里添加RP_BUILD_DLL
-	#endif
-#else 
-	#define REPTILE_API
-#endif
+// Platform detection using predefined macros
+#ifdef _WIN32
+	/* Windows x64/x86 */
+#ifdef _WIN64
+	/* Windows x64  */
+#define RP_PLATFORM_WINDOWS
 #else
-	#error Reptile only support on windows!
+	/* Windows x86 */
+#error "x86 Builds are not supported!"
+#endif
+#elif defined(__APPLE__) || defined(__MACH__)
+#include <TargetConditionals.h>
+/* TARGET_OS_MAC exists on all the platforms
+ * so we must check all of them (in this order)
+ * to ensure that we're running on MAC
+ * and not some other Apple platform */
+#if TARGET_IPHONE_SIMULATOR == 1
+#error "IOS simulator is not supported!"
+#elif TARGET_OS_IPHONE == 1
+#define RP_PLATFORM_IOS
+#error "IOS is not supported!"
+#elif TARGET_OS_MAC == 1
+#define RP_PLATFORM_MACOS
+#error "MacOS is not supported!"
+#else
+#error "Unknown Apple platform!"
+#endif
+ /* We also have to check __ANDROID__ before __linux__
+  * since android is based on the linux kernel
+  * it has __linux__ defined */
+#elif defined(__ANDROID__)
+#define RP_PLATFORM_ANDROID
+#error "Android is not supported!"
+#elif defined(__linux__)
+#define RP_PLATFORM_LINUX
+#error "Linux is not supported!"
+#else
+	/* Unknown compiler/platform */
+#error "Unknown platform!"
+#endif // End of platform detection
+
+#ifdef RP_DEBUG
+#if defined(RP_PLATFORM_WINDOWS)
+#define RP_DEBUGBREAK() __debugbreak()
+#elif defined(RP_PLATFORM_LINUX)
+#include <signal.h>
+#define RP_DEBUGBREAK() raise(SIGTRAP)
+#else
+#error "Platform doesn't support debugbreak yet!"
+#endif
+#define RP_ENABLE_ASSERTS
+#else
+#define RP_DEBUGBREAK()
 #endif
 
-
+// TODO: Make this macro able to take in no arguments except condition
 #ifdef RP_ENABLE_ASSERTS
-	#define RP_ASSERT(x, ...){if(!(x)){RP_ERROR("Assertion Failed:{0}",__VA__ARGS__);__debugbreak();}}
-	#define RP_CORE_ASSERT(x, ...){if(!(x)){RP_CORE_ERROR("Assertion Failed:{0}",__VA__ARGS__);__debugbreak();}}
+#define RP_ASSERT(x, ...) { if(!(x)) { RP_ERROR("Assertion Failed: {0}", __VA_ARGS__); RP_DEBUGBREAK(); } }
+#define RP_CORE_ASSERT(x, ...) { if(!(x)) { RP_CORE_ERROR("Assertion Failed: {0}", __VA_ARGS__); RP_DEBUGBREAK(); } }
 #else
-	#define RP_ASSERT(x, ...)
-	#define RP_CORE_ASSERT(x, ...)
+#define RP_ASSERT(x, ...)
+#define RP_CORE_ASSERT(x, ...)
 #endif
 
 #define BIT(x) (1 << x)

@@ -88,8 +88,8 @@ void Sandbox2D::OnImGuiRender()
      ImGui::Text("Renderer2D Stats:");
      ImGui::Text("Draw Calls: %d", stats.DrawCalls);
      ImGui::Text("Quads: %d", stats.QuadCount);
-     ImGui::Text("Vertices: %d", stats.GetVertexCount());
-     ImGui::Text("Indices: %d", stats.GetIndexCount());
+     ImGui::Text("Vertices: %d", stats.GetTotalVertexCount());
+     ImGui::Text("Indices: %d", stats.GetTotalIndexCount());
 
      
 

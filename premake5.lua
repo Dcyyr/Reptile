@@ -1,5 +1,5 @@
 workspace "Reptile"
-	architecture "x64"
+	architecture "x86_64"
 	startproject "ReptileRoom"
 
 	configurations
@@ -7,6 +7,11 @@ workspace "Reptile"
 		"Debug",
 		"Release",
 		"Dist"
+	}
+
+	flags
+	{
+		"MultiProcessorCompile"
 	}
 
 	outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
@@ -51,12 +56,13 @@ workspace "Reptile"
 			"%{prj.name}/vendor/stb_image/**.h",
 			"%{prj.name}/vendor/stb_image/**.cpp",
 			"%{prj.name}/vendor/glm/glm/**.hpp",
-			"%{prj.name}/vendor/glm/glm/**.inl"
+			"%{prj.name}/vendor/glm/glm/**.inl",
 		}
 
 		defines
 		{
-			"_CRT_SECURE_NO_WARNINGS"
+			"_CRT_SECURE_NO_WARNINGS",
+			"GLFW_INCLUDE_NONE"
 		}
 
 		includedirs
@@ -78,6 +84,7 @@ workspace "Reptile"
 			"Glad",
 			"ImGui",
 			"opengl32.lib"
+		
 		}
 	
 
@@ -86,9 +93,7 @@ workspace "Reptile"
 
 			defines
 			{
-				"RP_PLATFORM_WINDOWS",
-				"RP_BUILD_DLL",
-				"GLFW_INCLUDE_NONE"
+				
 			}
 
 	filter "configurations:Debug"
@@ -134,18 +139,13 @@ project "Sandbox"
 		}
 
 
-		filter "system:windows"
-			systemversion "latest"
-
-		defines
-		{
-			"RP_PLATFORM_WINDOWS"
-		}
-
 		links
 		{
 			"Reptile"
 		}
+
+	filter "system:windows"
+		systemversion "latest"
 
 	filter "configurations:Debug"
 		defines "PR_DEBUG"
@@ -192,11 +192,6 @@ project "ReptileRoom"
 
 		filter "system:windows"
 		systemversion "latest"
-
-		defines
-		{
-			"RP_PLATFORM_WINDOWS"
-		}
 
 		links
 		{

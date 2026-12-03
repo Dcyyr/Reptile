@@ -1,20 +1,12 @@
 #include "rppch.h"
 #include "Scene.h"
-<<<<<<< HEAD
 #include "Entity.h"
-=======
+
 
 #include <glm/glm.hpp>
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
 #include "Reptile/Scene/Components.h"
 #include "Reptile/Renderer/Renderer2D.h"
-#include "Entity.h"
 
-<<<<<<< HEAD
-#include <glm/glm.hpp>
-
-=======
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
 namespace Reptile {
 
 	static void DoMath(const glm::mat4& transform)
@@ -72,14 +64,14 @@ namespace Reptile {
 
 	void Scene::OnUpdate(Timestep ts)
 	{
-<<<<<<< HEAD
+
 		Camera* mainCamera = nullptr;
 		glm::mat4* cameraTransform = nullptr;
 		{
-			auto group = m_Registry.view<TransformComponent, CameraComponent>();
-			for (auto entity : group)
+			auto view = m_Registry.view<TransformComponent, CameraComponent>();
+			for (auto entity : view)
 			{
-				auto& [transform, camera] = group.get<TransformComponent, CameraComponent>(entity);
+				auto& [transform, camera] = view.get<TransformComponent, CameraComponent>(entity);
 				if (camera.Primary)
 				{
 					mainCamera = &camera.Camera;
@@ -102,14 +94,21 @@ namespace Reptile {
 
 			Renderer2D::EndScene();
 
-=======
-		auto group = m_Registry.group<TransformComponent>(entt::get<SpriteRendererComponent>);
-		for (auto entity : group)
-		{
-			auto& [transform, sprite] = group.get<TransformComponent, SpriteRendererComponent>(entity);
+		}
+	}
 
-			Renderer2D::DrawQuad(transform, sprite.Color);
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
+	void Scene::OnViewportResize(uint32_t width, uint32_t height)
+	{
+		m_ViewportWidth = width;
+		m_ViewportHeight = height;
+
+		// Resize our non-FixedAspectRatio cameras
+		auto view = m_Registry.view<CameraComponent>();
+		for (auto entity : view)
+		{
+			auto& cameraComponent = view.get<CameraComponent>(entity);
+			if (!cameraComponent.FixedAspectRatio)
+				cameraComponent.Camera.SetViewportSize(width, height);
 		}
 	}
 }

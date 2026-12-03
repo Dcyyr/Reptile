@@ -4,7 +4,7 @@
 #include "Reptile/Core/Timestep.h"
 #include "Reptile/Events/ApplicationEvent.h"
 #include "Reptile/Events/MouseEvent.h"
-
+#include <math.h>
 namespace Reptile {
 
 	class OrthographicCameraController
@@ -25,7 +25,6 @@ namespace Reptile {
 		float m_AspectRatio;
 		float m_ZoomLevel = 1.0f;
 		OrthographicsCamera m_Camera;
-
 		bool m_Rotation;
 
 		glm::vec3 m_CameraPosition = { 0.0f, 0.0f, 0.0f };

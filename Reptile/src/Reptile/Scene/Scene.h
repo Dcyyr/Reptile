@@ -6,11 +6,6 @@
 namespace Reptile {
 	class Entity;
 
-<<<<<<< HEAD
-	class Entity;
-
-=======
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
 	class Scene
 	{
 	public:
@@ -18,24 +13,13 @@ namespace Reptile {
 		~Scene();
 
 		Entity CreateEntity(const std::string& name = std::string());
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
-=======
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
 
 		void OnUpdate(Timestep ts);
+
+		void OnViewportResize(uint32_t width, uint32_t height);
 	private:
 		entt::registry m_Registry;
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
-=======
->>>>>>> 5300d42041628bc510293625d8adff7ce28217eb
+		uint32_t m_ViewportWidth = 0, m_ViewportHeight = 0;
 		friend class Entity;
 	};
 }
