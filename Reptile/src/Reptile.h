@@ -19,6 +19,7 @@
 #include "Reptile/Scene/Components.h"
 #include "Reptile/Scene/Scene.h"
 #include "Reptile/Scene/Entity.h"
+#include "Reptile/Scene/ScriptableEntity.h"
 // ---Renderer------------------------
 #include "Reptile/Renderer/Renderer.h"
 #include "Reptile/Renderer/Renderer2D.h"

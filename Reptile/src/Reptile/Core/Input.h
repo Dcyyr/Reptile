@@ -1,6 +1,8 @@
 #pragma once
 
-#include"Reptile/Core/Core.h"
+#include "Reptile/Core/Core.h"
+#include "Reptile/Core/KeyCodes.h"
+#include "Reptile/Core/MouseButtonCodes.h"
 
 namespace Reptile {
 
@@ -8,9 +10,9 @@ namespace Reptile {
 	{
 	
 	public:
-		static bool IsKeyPressed(int keycode);
+		static bool IsKeyPressed(KeyCode);
 
-		static bool IsMouseButtonPressed(int button);
+		static bool IsMouseButtonPressed(MouseCode button);
 		static std::pair<float, float>GetMousePosition();
 			
 		static float GetMouseX();

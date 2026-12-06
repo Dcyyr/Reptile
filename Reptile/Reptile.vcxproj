@@ -182,6 +182,7 @@
     <ClInclude Include="src\Reptile\Scene\Entity.h" />
     <ClInclude Include="src\Reptile\Scene\Scene.h" />
     <ClInclude Include="src\Reptile\Scene\SceneCamera.h" />
+    <ClInclude Include="src\Reptile\Scene\ScriptableEntity.h" />
     <ClInclude Include="src\rppch.h" />
     <ClInclude Include="vendor\glm\glm\common.hpp" />
     <ClInclude Include="vendor\glm\glm\detail\_features.hpp" />
