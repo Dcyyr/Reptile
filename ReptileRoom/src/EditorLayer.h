@@ -1,6 +1,7 @@
 #pragma once
 
-#include"Reptile.h"
+#include "Reptile.h"
+#include "Panels/SceneHierarchyPanel.h"
 
 namespace Reptile {
 
@@ -31,6 +32,7 @@ namespace Reptile {
 		Entity m_SecondCamera;
 
 		bool m_PrimaryCamera = true;
+		SceneHierarchyPanel m_SceneHierarchyPanel;
 
 		bool m_ViewportFocused = false, m_ViewportHovered = false;
 	
