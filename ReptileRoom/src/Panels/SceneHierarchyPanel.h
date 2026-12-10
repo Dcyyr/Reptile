@@ -4,7 +4,6 @@
 #include "Reptile/Core/Core.h"
 #include "Reptile/Scene/Scene.h"
 #include "Reptile/Scene/Entity.h"
-#include "Reptile/Core/Log.h"
 
 
 namespace Reptile
