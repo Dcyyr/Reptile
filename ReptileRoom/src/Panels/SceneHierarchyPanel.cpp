@@ -22,24 +22,77 @@ namespace Reptile {
 	{
 		ImGui::Begin("Scene Hierarchy");
 		auto& registry = m_Context->m_Registry;
+		entt::entity entityToDelete = entt::null;
 		for (auto entityID : registry.storage<entt::entity>()) {
 			Entity entity{ entityID, m_Context.get() };
-			DrawEntityNode(entity);
+			if (DrawEntityNode(entity))
+				entityToDelete = entityID;
+		}
+		if (entityToDelete != entt::null)
+		{
+			Entity deletedEntity{ entityToDelete, m_Context.get() };
+			m_Context->DestroyEntity(deletedEntity);
+			if (m_SelectionContext == deletedEntity)
+				m_SelectionContext = {};
 		}
 
 		if (ImGui::IsMouseDown(0) && ImGui::IsWindowHovered())
 			m_SelectionContext = {};
+
+		// Right-click on blank space
+		if (ImGui::BeginPopupContextWindow(0, 1, false))
+		{
+			if (ImGui::MenuItem("Create Empty Entity"))
+				m_Context->CreateEntity("Empty Entity");
+
+			ImGui::EndPopup();
+		}
+
 		ImGui::End();
 
 		ImGui::Begin("Properties");
-		if(m_SelectionContext)
+
+		if (m_SelectionContext &&
+			m_Context->m_Registry.valid((entt::entity)m_SelectionContext))
+		{
 			DrawComponents(m_SelectionContext);
+
+			if (ImGui::Button("Add Component"))
+				ImGui::OpenPopup("AddComponent");
+
+			if (ImGui::BeginPopup("AddComponent"))
+			{
+				if (ImGui::MenuItem("Camera"))
+				{
+					m_SelectionContext.AddComponent<CameraComponent>();
+					ImGui::CloseCurrentPopup();
+				}
+
+				if (ImGui::MenuItem("Sprite Renderer"))
+				{
+					m_SelectionContext.AddComponent<SpriteRendererComponent>();
+					ImGui::CloseCurrentPopup();
+				}
+
+				ImGui::EndPopup();
+			}
+		}
+		else
+		{
+			m_SelectionContext = {};
+		}
 
 		ImGui::End();
 	}
 
-	void SceneHierarchyPanel::DrawEntityNode(Entity entity)
+	bool SceneHierarchyPanel::DrawEntityNode(Entity entity)
 	{
+		// A stale entity handle can remain in the hierarchy iteration after deletion.
+		// Never fetch components until the registry confirms the handle and tag exist.
+		if (!m_Context->m_Registry.valid((entt::entity)entity) ||
+			!m_Context->m_Registry.all_of<TagComponent>((entt::entity)entity))
+			return false;
+
 		auto& tag = entity.GetComponent<TagComponent>().Tag;
 
 		ImGuiTreeNodeFlags flags = ((m_SelectionContext == entity) ? ImGuiTreeNodeFlags_Selected : 0) | ImGuiTreeNodeFlags_OpenOnArrow;
@@ -47,6 +100,15 @@ namespace Reptile {
 		if (ImGui::IsItemClicked())
 		{
 			m_SelectionContext = entity;
+		}
+
+		bool entityDeleted = false;
+		if (ImGui::BeginPopupContextItem())
+		{
+			if (ImGui::MenuItem("Delete Entity"))
+				entityDeleted = true;
+
+			ImGui::EndPopup();
 		}
 
 		if (opened)
@@ -58,13 +120,13 @@ namespace Reptile {
 			ImGui::TreePop();
 		}
 
-
-
+		return entityDeleted;
 	}
 
 	static void DrawVec3Control(const std::string& label, glm::vec3& values, float resetValue = 0.0f, float columnWidth = 100.0f)
 	{
 		ImGui::PushID(label.c_str());
+
 		ImGui::Columns(2);
 		ImGui::SetColumnWidth(0, columnWidth);
 		ImGui::Text(label.c_str());
@@ -116,7 +178,6 @@ namespace Reptile {
 		ImGui::Columns(1);
 
 		ImGui::PopID();
-
 	}
 
 	void SceneHierarchyPanel::DrawComponents(Entity entity)
@@ -134,45 +195,37 @@ namespace Reptile {
 			}
 		}
 
+		const ImGuiTreeNodeFlags treeNodeFlags = ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_AllowItemOverlap;
+
 		if (entity.HasComponent<TransformComponent>())
 		{
-			if (ImGui::TreeNodeEx((void*)typeid(TransformComponent).hash_code(), ImGuiTreeNodeFlags_DefaultOpen, "Transform"))
-			{
-				auto& transform = entity.GetComponent<TransformComponent>();
-				DrawVec3Control("Translation", transform.Translation);
+			bool open = ImGui::TreeNodeEx((void*)typeid(TransformComponent).hash_code(), treeNodeFlags, "Transform");
 
-				glm::vec3 rotation = glm::degrees(transform.Rotation);
+			if (open)
+			{
+				auto& tc = entity.GetComponent<TransformComponent>();
+				DrawVec3Control("Translation", tc.Translation);
+				glm::vec3 rotation = glm::degrees(tc.Rotation);
 				DrawVec3Control("Rotation", rotation);
-				transform.Rotation = glm::radians(rotation);
-
-
-				DrawVec3Control("Scale", transform.Scale,1.0f);
-				ImGui::TreePop();
-			}
-		}
-
-		if (entity.HasComponent<SpriteRendererComponent>())
-		{
-			if (ImGui::TreeNodeEx((void*)typeid(SpriteRendererComponent).hash_code(), ImGuiTreeNodeFlags_DefaultOpen, "Transform"))
-			{
-				auto& src = entity.GetComponent<SpriteRendererComponent>();
-
-				ImGui::ColorEdit4("Color", glm::value_ptr(src.Color));
+				tc.Rotation = glm::radians(rotation);
+				DrawVec3Control("Scale", tc.Scale, 1.0f);
 
 				ImGui::TreePop();
 			}
+
 		}
 
 		if (entity.HasComponent<CameraComponent>())
 		{
-			if(ImGui::TreeNodeEx((void*)typeid(CameraComponent).hash_code(), ImGuiTreeNodeFlags_DefaultOpen, "Camera"))
+			if (ImGui::TreeNodeEx((void*)typeid(CameraComponent).hash_code(), treeNodeFlags, "Camera"))
 			{
 				auto& cameraComponent = entity.GetComponent<CameraComponent>();
 				auto& camera = cameraComponent.Camera;
 
-				const char* projectionTypeStrings[] = {"Perspective","Orthographic"};
+				ImGui::Checkbox("Primary", &cameraComponent.Primary);
+
+				const char* projectionTypeStrings[] = { "Perspective", "Orthographic" };
 				const char* currentProjectionTypeString = projectionTypeStrings[(int)camera.GetProjectionType()];
-				
 				if (ImGui::BeginCombo("Projection", currentProjectionTypeString))
 				{
 					for (int i = 0; i < 2; i++)
@@ -185,64 +238,78 @@ namespace Reptile {
 						}
 
 						if (isSelected)
-						{
 							ImGui::SetItemDefaultFocus();
-						}
 					}
+
 					ImGui::EndCombo();
 				}
 
 				if (camera.GetProjectionType() == SceneCamera::ProjectionType::Perspective)
 				{
-					auto verticalFOV = glm::degrees(camera.GetPerspectiveVerticalFOV());
-					if (ImGui::DragFloat3("VerticalFOV", &verticalFOV))
-					{
-						camera.SetPerspectiveVerticalFOV(glm::radians(verticalFOV));
-					}
+					float perspectiveVerticalFov = glm::degrees(camera.GetPerspectiveVerticalFOV());
+					if (ImGui::DragFloat("Vertical FOV", &perspectiveVerticalFov))
+						camera.SetPerspectiveVerticalFOV(glm::radians(perspectiveVerticalFov));
 
-					auto perspectiveNear = camera.GetPerspectiveNearClip();
-					if (ImGui::DragFloat3("Near", &perspectiveNear))
-					{
+					float perspectiveNear = camera.GetPerspectiveNearClip();
+					if (ImGui::DragFloat("Near", &perspectiveNear))
 						camera.SetPerspectiveNearClip(perspectiveNear);
-					}
 
-					auto perspectiveFar = camera.GetPerspectiveFarClip();
-					if (ImGui::DragFloat3("Far", &perspectiveFar))
-					{
+					float perspectiveFar = camera.GetPerspectiveFarClip();
+					if (ImGui::DragFloat("Far", &perspectiveFar))
 						camera.SetPerspectiveFarClip(perspectiveFar);
-					}
-
-
 				}
 
 				if (camera.GetProjectionType() == SceneCamera::ProjectionType::Orthographic)
 				{
-					auto orthoSize = camera.GetOrthographicSize();
-					if (ImGui::DragFloat3("Size", &orthoSize))
-					{
+					float orthoSize = camera.GetOrthographicSize();
+					if (ImGui::DragFloat("Size", &orthoSize))
 						camera.SetOrthographicSize(orthoSize);
-					}
 
-					auto orthoNear = camera.GetOrthographicNearClip();
-					if (ImGui::DragFloat3("Near", &orthoNear))
-					{
+					float orthoNear = camera.GetOrthographicNearClip();
+					if (ImGui::DragFloat("Near", &orthoNear))
 						camera.SetOrthographicNearClip(orthoNear);
-					}
 
-					auto orthoFar = camera.GetOrthographicFarClip();
-					if (ImGui::DragFloat3("Far", &orthoFar))
-					{
+					float orthoFar = camera.GetOrthographicFarClip();
+					if (ImGui::DragFloat("Far", &orthoFar))
 						camera.SetOrthographicFarClip(orthoFar);
-					}
 
-
+					ImGui::Checkbox("Fixed Aspect Ratio", &cameraComponent.FixedAspectRatio);
 				}
+
 
 				ImGui::TreePop();
 			}
+		}
 
-			
+		if (entity.HasComponent<SpriteRendererComponent>())
+		{
+			ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2{ 4, 4 });
+			bool open = ImGui::TreeNodeEx((void*)typeid(SpriteRendererComponent).hash_code(), treeNodeFlags, "Sprite Renderer");
+			ImGui::SameLine(ImGui::GetWindowWidth() - 25.0f);
+			if (ImGui::Button("+", ImVec2{ 20, 20 }))
+			{
+				ImGui::OpenPopup("ComponentSettings");
+			}
+			ImGui::PopStyleVar();
+
+			bool removeComponent = false;
+			if (ImGui::BeginPopup("ComponentSettings"))
+			{
+				if (ImGui::MenuItem("Remove component"))
+					removeComponent = true;
+
+				ImGui::EndPopup();
+			}
+
+			if (open)
+			{
+				auto& src = entity.GetComponent<SpriteRendererComponent>();
+				ImGui::ColorEdit4("Color", glm::value_ptr(src.Color));
+				ImGui::TreePop();
+			}
+
+			if (removeComponent)
+				entity.RemoveComponent<SpriteRendererComponent>();
 		}
 	}
-
 }
