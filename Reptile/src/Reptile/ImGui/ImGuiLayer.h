@@ -21,6 +21,8 @@ namespace Reptile {
 		void BlockEvents(bool block){  m_BlockEvents = block;}
 		void Begin();
 		void End();
+
+		void SetDarkThemeColors();
 	private:
 		bool m_BlockEvents = true;
 
