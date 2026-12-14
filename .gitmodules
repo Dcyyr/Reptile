@@ -10,3 +10,6 @@
 [submodule "Reptile/vendor/imgui"]
 	path = Reptile/vendor/imgui
 	url = https://github.com/ocornut/imgui
+[submodule "Reptile/vendor/yaml-cpp"]
+	path = Reptile/vendor/yaml-cpp
+	url = https://github.com/TheCherno/yaml-cpp

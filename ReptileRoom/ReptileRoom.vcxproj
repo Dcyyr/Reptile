@@ -141,6 +141,9 @@
     <ProjectReference Include="..\Reptile\Reptile.vcxproj">
       <Project>{1A3CAC9F-861B-2B3B-8F33-B611FB91919C}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\Reptile\vendor\yaml-cpp\yaml-cpp.vcxproj">
+      <Project>{88F1A057-74BE-FB62-9DD7-E90A890331F1}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

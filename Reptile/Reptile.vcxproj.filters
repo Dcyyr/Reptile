@@ -189,6 +189,15 @@
     <ClInclude Include="src\Reptile\Scene\Scene.h">
       <Filter>src\Reptile\Scene</Filter>
     </ClInclude>
+    <ClInclude Include="src\Reptile\Scene\SceneCamera.h">
+      <Filter>src\Reptile\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Reptile\Scene\SceneSerializer.h">
+      <Filter>src\Reptile\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Reptile\Scene\ScriptableEntity.h">
+      <Filter>src\Reptile\Scene</Filter>
+    </ClInclude>
     <ClInclude Include="src\rppch.h">
       <Filter>src</Filter>
     </ClInclude>
@@ -1443,8 +1452,6 @@
     <ClInclude Include="vendor\stb_image\stb_image.h">
       <Filter>vendor\stb_image</Filter>
     </ClInclude>
-    <ClInclude Include="src\Reptile\Scene\SceneCamera.h" />
-    <ClInclude Include="src\Reptile\Scene\ScriptableEntity.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Platform\OpenGL\OpenGLBuffer.cpp">
@@ -1534,12 +1541,17 @@
     <ClCompile Include="src\Reptile\Scene\Scene.cpp">
       <Filter>src\Reptile\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="src\Reptile\Scene\SceneCamera.cpp">
+      <Filter>src\Reptile\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Reptile\Scene\SceneSerializer.cpp">
+      <Filter>src\Reptile\Scene</Filter>
+    </ClCompile>
     <ClCompile Include="src\rppch.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="vendor\stb_image\stb_image.cpp">
       <Filter>vendor\stb_image</Filter>
     </ClCompile>
-    <ClCompile Include="src\Reptile\Scene\SceneCamera.cpp" />
   </ItemGroup>
 </Project>

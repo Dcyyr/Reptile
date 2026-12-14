@@ -23,6 +23,7 @@ workspace "Reptile"
 	IncludeDir["glm"]   = "Reptile/vendor/glm"
 	IncludeDir["stb_image"] = "Reptile/vendor/stb_image"
 	IncludeDir["entt"]   = "Reptile/vendor/entt/include"
+	IncludeDir["yaml_cpp"]   = "Reptile/vendor/yaml-cpp/include"
 
 
 	group "Dependencies"
@@ -30,6 +31,7 @@ workspace "Reptile"
 		include "Reptile/vendor/GLFW"
 		include "Reptile/vendor/Glad"
 		include "Reptile/vendor/imgui"
+		include "Reptile/vendor/yaml-cpp"
 
 	group ""
 	
@@ -62,7 +64,8 @@ workspace "Reptile"
 		defines
 		{
 			"_CRT_SECURE_NO_WARNINGS",
-			"GLFW_INCLUDE_NONE"
+			"GLFW_INCLUDE_NONE",
+			"YAML_CPP_STATIC_DEFINE"
 		}
 
 		includedirs
@@ -74,7 +77,8 @@ workspace "Reptile"
 			"%{IncludeDir.ImGui}",
 			"%{IncludeDir.glm}",
 			"%{IncludeDir.stb_image}",
-			"%{IncludeDir.entt}"
+			"%{IncludeDir.entt}",
+			"%{IncludeDir.yaml_cpp}"
 			
 		}
 
@@ -83,6 +87,7 @@ workspace "Reptile"
 			"GLFW",
 			"Glad",
 			"ImGui",
+			"yaml-cpp",
 			"opengl32.lib"
 		
 		}
@@ -141,7 +146,8 @@ project "Sandbox"
 
 		links
 		{
-			"Reptile"
+			"Reptile",
+			"yaml-cpp"
 		}
 
 	filter "system:windows"
@@ -195,7 +201,8 @@ project "ReptileRoom"
 
 		links
 		{
-			"Reptile"
+			"Reptile",
+			"yaml-cpp"
 		}
 
 	filter "configurations:Debug"

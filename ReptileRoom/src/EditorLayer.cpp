@@ -4,6 +4,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "Reptile/Scene/SceneSerializer.h"
 
 namespace Reptile {
 
@@ -26,6 +27,7 @@ namespace Reptile {
 		m_ActiveScene = std
 			::make_shared<Scene>();
 
+#if 0
 		// Entity
 		auto square = m_ActiveScene->CreateEntity("Green Square");
 		square.AddComponent<SpriteRendererComponent>(glm::vec4{ 0.0f, 1.0f, 0.0f, 1.0f });
@@ -41,6 +43,8 @@ namespace Reptile {
 		m_SecondCamera = m_ActiveScene->CreateEntity("Clip-Space Entity");
 		auto& cc = m_SecondCamera.AddComponent<CameraComponent>();
 		cc.Primary = false;
+
+
 
 
 		class CameraController : public ScriptableEntity
@@ -88,9 +92,12 @@ namespace Reptile {
 
 		m_CameraEntity.AddComponent<NativeScriptComponent>().Bind<CameraController>();
 		m_SecondCamera.AddComponent<NativeScriptComponent>().Bind<CameraController>();
-
+#endif // 0
 		m_SceneHierarchyPanel.SetContext(m_ActiveScene);
+
 	}
+
+
 
 	void EditorLayer::OnDetach()
 	{
@@ -181,6 +188,18 @@ namespace Reptile {
 		{
 			if (ImGui::BeginMenu("File"))
 			{
+
+				if (ImGui::MenuItem("Serialize"))
+				{
+					SceneSerializer serializer(m_ActiveScene);
+					serializer.Serialize("assets/Scene/Example.Reptile");
+				}
+
+				if (ImGui::MenuItem("Deserialize"))
+				{
+					SceneSerializer serializer(m_ActiveScene);
+					serializer.Deserialize("assets/Scene/Example.Reptile");
+				}
 				// Disabling fullscreen would allow the window to be moved to the front of other windows, 
 				// which we can't undo at the moment without finer window depth/z control.
 				//ImGui::MenuItem("Fullscreen", NULL, &opt_fullscreen_persistant);
