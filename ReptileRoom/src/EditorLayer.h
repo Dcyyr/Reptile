@@ -18,6 +18,13 @@ namespace Reptile {
 		void OnEvent(Event& e)override;
 		virtual void OnImGuiRender()override;
 	private:
+		bool OnKeyPressed(KeyPressedEvent& e);
+
+		void NewScene();
+		void OpenScene();
+		void SaveSceneAs();
+
+	private:
 		Reptile::OrthographicCameraController m_CameraController;
 
 		Ref<VertexArray>m_SquareVA;

@@ -184,6 +184,7 @@
     <ClInclude Include="src\Reptile\Scene\SceneCamera.h" />
     <ClInclude Include="src\Reptile\Scene\SceneSerializer.h" />
     <ClInclude Include="src\Reptile\Scene\ScriptableEntity.h" />
+    <ClInclude Include="src\Reptile\Utils\PlatformUtils.h" />
     <ClInclude Include="src\rppch.h" />
     <ClInclude Include="vendor\glm\glm\common.hpp" />
     <ClInclude Include="vendor\glm\glm\detail\_features.hpp" />
@@ -612,6 +613,7 @@
     <ClCompile Include="src\Platform\OpenGL\OpenGLTexture.cpp" />
     <ClCompile Include="src\Platform\OpenGL\OpenGLVertexArray.cpp" />
     <ClCompile Include="src\Platform\Windows\WindowsInput.cpp" />
+    <ClCompile Include="src\Platform\Windows\WindowsPlatformUtils.cpp" />
     <ClCompile Include="src\Platform\Windows\WindowsWindow.cpp" />
     <ClCompile Include="src\Reptile\Core\Application.cpp" />
     <ClCompile Include="src\Reptile\Core\Layer.cpp" />
