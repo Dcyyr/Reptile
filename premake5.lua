@@ -17,13 +17,14 @@ workspace "Reptile"
 	outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
 	IncludeDir = {}
-	IncludeDir["GLFW"]  = "Reptile/vendor/GLFW/include"
-	IncludeDir["Glad"]  = "Reptile/vendor/Glad/include"
-	IncludeDir["ImGui"] = "Reptile/vendor/imgui"
-	IncludeDir["glm"]   = "Reptile/vendor/glm"
-	IncludeDir["stb_image"] = "Reptile/vendor/stb_image"
-	IncludeDir["entt"]   = "Reptile/vendor/entt/include"
-	IncludeDir["yaml_cpp"]   = "Reptile/vendor/yaml-cpp/include"
+	IncludeDir["GLFW"]			= "Reptile/vendor/GLFW/include"
+	IncludeDir["Glad"]			= "Reptile/vendor/Glad/include"
+	IncludeDir["ImGui"]			= "Reptile/vendor/imgui"
+	IncludeDir["glm"]			= "Reptile/vendor/glm"
+	IncludeDir["stb_image"]		= "Reptile/vendor/stb_image"
+	IncludeDir["entt"]			= "Reptile/vendor/entt/include"
+	IncludeDir["yaml_cpp"]		= "Reptile/vendor/yaml-cpp/include"
+	IncludeDir["ImGuizmo"]		= "Reptile/vendor/ImGuizmo"
 
 
 	group "Dependencies"
@@ -58,7 +59,9 @@ workspace "Reptile"
 			"%{prj.name}/vendor/stb_image/**.h",
 			"%{prj.name}/vendor/stb_image/**.cpp",
 			"%{prj.name}/vendor/glm/glm/**.hpp",
-			"%{prj.name}/vendor/glm/glm/**.inl",
+			"%{prj.name}/vendor/glm/glm/**.inl",	
+			"%{prj.name}/vendor/ImGuizmo/ImGuizmo.h",
+			"%{prj.name}/vendor/ImGuizmo/ImGuizmo.cpp"
 		}
 
 		defines
@@ -78,7 +81,8 @@ workspace "Reptile"
 			"%{IncludeDir.glm}",
 			"%{IncludeDir.stb_image}",
 			"%{IncludeDir.entt}",
-			"%{IncludeDir.yaml_cpp}"
+			"%{IncludeDir.yaml_cpp}",
+			"%{IncludeDir.ImGuizmo}"
 			
 		}
 
@@ -91,7 +95,9 @@ workspace "Reptile"
 			"opengl32.lib"
 		
 		}
-	
+
+		filter "files:vendor/ImGuizmo/**.cpp"
+		flags { "NoPCH" }
 
 		filter "system:windows"
 			systemversion "latest"

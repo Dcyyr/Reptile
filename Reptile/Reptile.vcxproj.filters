@@ -34,8 +34,14 @@
     <Filter Include="src\Reptile\Scene">
       <UniqueIdentifier>{0E4A4113-7A60-3FA9-C3D7-CACA2F2D1031}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Reptile\Utils">
+      <UniqueIdentifier>{51DE6E13-BDF4-6CA9-066C-F8CA72C13D31}</UniqueIdentifier>
+    </Filter>
     <Filter Include="vendor">
       <UniqueIdentifier>{B3738122-9F15-ACF8-88D0-BF4C74113349}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\ImGuizmo">
+      <UniqueIdentifier>{73BF7F4C-DF4A-ED10-E85B-700554664911}</UniqueIdentifier>
     </Filter>
     <Filter Include="vendor\glm">
       <UniqueIdentifier>{829FC5A8-6E57-07F6-D75E-E051C335A2E6}</UniqueIdentifier>
@@ -198,8 +204,14 @@
     <ClInclude Include="src\Reptile\Scene\ScriptableEntity.h">
       <Filter>src\Reptile\Scene</Filter>
     </ClInclude>
+    <ClInclude Include="src\Reptile\Utils\PlatformUtils.h">
+      <Filter>src\Reptile\Utils</Filter>
+    </ClInclude>
     <ClInclude Include="src\rppch.h">
       <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\ImGuizmo\ImGuizmo.h">
+      <Filter>vendor\ImGuizmo</Filter>
     </ClInclude>
     <ClInclude Include="vendor\glm\glm\common.hpp">
       <Filter>vendor\glm\glm</Filter>
@@ -1452,7 +1464,7 @@
     <ClInclude Include="vendor\stb_image\stb_image.h">
       <Filter>vendor\stb_image</Filter>
     </ClInclude>
-    <ClInclude Include="src\Reptile\Utils\PlatformUtils.h" />
+    <ClInclude Include="src\Reptile\Math\Math.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Platform\OpenGL\OpenGLBuffer.cpp">
@@ -1477,6 +1489,9 @@
       <Filter>src\Platform\OpenGL</Filter>
     </ClCompile>
     <ClCompile Include="src\Platform\Windows\WindowsInput.cpp">
+      <Filter>src\Platform\Windows</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Platform\Windows\WindowsPlatformUtils.cpp">
       <Filter>src\Platform\Windows</Filter>
     </ClCompile>
     <ClCompile Include="src\Platform\Windows\WindowsWindow.cpp">
@@ -1551,9 +1566,12 @@
     <ClCompile Include="src\rppch.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="vendor\ImGuizmo\ImGuizmo.cpp">
+      <Filter>vendor\ImGuizmo</Filter>
+    </ClCompile>
     <ClCompile Include="vendor\stb_image\stb_image.cpp">
       <Filter>vendor\stb_image</Filter>
     </ClCompile>
-    <ClCompile Include="src\Platform\Windows\WindowsPlatformUtils.cpp" />
+    <ClCompile Include="src\Reptile\Math\Math.cpp" />
   </ItemGroup>
 </Project>

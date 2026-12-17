@@ -31,7 +31,8 @@ namespace Reptile {
 		Ref<Shader> m_FlatColorShader;
 		Ref<Texture2D> m_CheckboardTexture;
 		Ref<Framebuffer> m_Framebuffer;
-  
+		
+		int m_GizmoType = -1;
 		
 		Ref<Scene> m_ActiveScene;
 		Entity m_SquareEntity;

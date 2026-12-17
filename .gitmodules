@@ -13,3 +13,6 @@
 [submodule "Reptile/vendor/yaml-cpp"]
 	path = Reptile/vendor/yaml-cpp
 	url = https://github.com/TheCherno/yaml-cpp
+[submodule "Reptile/vendor/ImGuizmo"]
+	path = Reptile/vendor/ImGuizmo
+	url = https://github.com/TheCherno/ImGuizmo

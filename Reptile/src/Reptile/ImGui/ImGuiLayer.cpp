@@ -1,14 +1,17 @@
 #include "rppch.h"
 #include "ImGuiLayer.h"
 
-#include"imgui.h"
+#include "imgui.h"
 
 #include <examples/imgui_impl_glfw.h>
 #include <examples/imgui_impl_opengl3.h>
-#include"Reptile/Core/Application.h"
+#include "Reptile/Core/Application.h"
 
-#include<glad/glad.h>
-#include<GLFW/glfw3.h>
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
+
+#include "ImGuizmo.h"
 
 namespace Reptile {
 
@@ -79,6 +82,8 @@ namespace Reptile {
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
+
+		ImGuizmo::BeginFrame();
 	}
 
 	void ImGuiLayer::End()
