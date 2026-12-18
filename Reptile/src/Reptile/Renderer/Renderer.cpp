@@ -29,6 +29,7 @@ namespace Reptile {
 		s_SceneData->ViewProjectionMatrix = camera.GetViewProjectionMatrix();
 	}
 
+
 	void Renderer::EndScene()
 	{
 	}

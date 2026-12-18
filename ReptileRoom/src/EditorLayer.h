@@ -2,6 +2,7 @@
 
 #include "Reptile.h"
 #include "Panels/SceneHierarchyPanel.h"
+#include "Reptile/Renderer/EditorCamera.h"
 
 namespace Reptile {
 
@@ -41,6 +42,8 @@ namespace Reptile {
 
 		bool m_PrimaryCamera = true;
 		SceneHierarchyPanel m_SceneHierarchyPanel;
+
+		EditorCamera m_EditorCamera;
 
 		bool m_ViewportFocused = false, m_ViewportHovered = false;
 	

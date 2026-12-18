@@ -1465,6 +1465,7 @@
       <Filter>vendor\stb_image</Filter>
     </ClInclude>
     <ClInclude Include="src\Reptile\Math\Math.h" />
+    <ClInclude Include="src\Reptile\Renderer\EditorCamera.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Platform\OpenGL\OpenGLBuffer.cpp">
@@ -1573,5 +1574,6 @@
       <Filter>vendor\stb_image</Filter>
     </ClCompile>
     <ClCompile Include="src\Reptile\Math\Math.cpp" />
+    <ClCompile Include="src\Reptile\Renderer\EditorCamera.cpp" />
   </ItemGroup>
 </Project>

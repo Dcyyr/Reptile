@@ -3,6 +3,8 @@
 #include "OrthographicsCamera.h"
 #include "Texture.h"
 #include "Camera.h"
+#include "EditorCamera.h"
+
 
 namespace Reptile {
 
@@ -14,6 +16,8 @@ namespace Reptile {
 
 		static void BeginScene(const Camera& camera,const glm::mat4& transform);
 		static void BeginScene(const OrthographicsCamera& camera);
+		static void BeginScene(const EditorCamera& camera);
+
 		static void EndScene();
 		static void Flush();
 		// Primitives

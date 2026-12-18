@@ -168,6 +168,7 @@
     <ClInclude Include="src\Reptile\Math\Math.h" />
     <ClInclude Include="src\Reptile\Renderer\Buffer.h" />
     <ClInclude Include="src\Reptile\Renderer\Camera.h" />
+    <ClInclude Include="src\Reptile\Renderer\EditorCamera.h" />
     <ClInclude Include="src\Reptile\Renderer\Framebuffer.h" />
     <ClInclude Include="src\Reptile\Renderer\GraphicsContext.h" />
     <ClInclude Include="src\Reptile\Renderer\OrthographicCameraController.h" />
@@ -626,6 +627,7 @@
     <ClCompile Include="src\Reptile\ImGui\ImGuiLayer.cpp" />
     <ClCompile Include="src\Reptile\Math\Math.cpp" />
     <ClCompile Include="src\Reptile\Renderer\Buffer.cpp" />
+    <ClCompile Include="src\Reptile\Renderer\EditorCamera.cpp" />
     <ClCompile Include="src\Reptile\Renderer\Framebuffer.cpp" />
     <ClCompile Include="src\Reptile\Renderer\OrthographicCameraController.cpp" />
     <ClCompile Include="src\Reptile\Renderer\OrthographicsCamera.cpp" />

@@ -132,6 +132,18 @@ namespace Reptile {
 		StartBatch();
 	}
 
+	void Renderer2D::BeginScene(const EditorCamera& camera)
+	{
+		RP_PROFILE_FUNCTION();
+
+		glm::mat4 viewPrj = camera.GetViewProjection();
+
+		s_Data.TextureShader->Bind();
+		s_Data.TextureShader->SetMat4("u_ViewProjection", viewPrj);
+
+		StartBatch();
+	}
+
 	void Renderer2D::EndScene()
 	{
 		RP_PROFILE_FUNCTION();
