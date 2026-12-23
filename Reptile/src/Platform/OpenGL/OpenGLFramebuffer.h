@@ -17,13 +17,20 @@ namespace Reptile {
 
 		virtual void Resize(uint32_t width, uint32_t height) override;
 
-		virtual uint32_t GetColorAttachmentRendererID() const override { return m_ColorAttachment; }
+		virtual uint32_t GetColorAttachmentRendererID(uint32_t colorIndex) const override { RP_CORE_ASSERT(colorIndex < m_ColorAttachments.size());
+		return m_ColorAttachments[colorIndex]; }
 
 		virtual const FramebufferSpecification& GetSpecification() const override { return m_Specification; }
 
 	private:
 		uint32_t m_RendererID = 0;
-		uint32_t m_ColorAttachment = 0, m_DepthAttachment =0 ;
+
+		std::vector<FramebufferTextureSpecification> m_ColorAttachmentSpecifications;
+		FramebufferTextureSpecification m_DepthAttachmentSpecification = FramebufferTextureFormat::None;
+
+		std::vector<uint32_t> m_ColorAttachments;
+		uint32_t m_DepthAttachment = 0;
+
 		FramebufferSpecification m_Specification;
 	};
 }
