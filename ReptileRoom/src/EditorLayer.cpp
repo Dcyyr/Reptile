@@ -24,7 +24,7 @@ namespace Reptile {
 		m_CheckboardTexture = Texture2D::Create("assets/textures/1.png");
 
 		FramebufferSpecification fbSpec;
-		fbSpec.Attachments = { FramebufferTextureFormat::RGBA8, FramebufferTextureFormat::RGBA8, FramebufferTextureFormat::DEPTH24STENCIL8 };
+		fbSpec.Attachments = { FramebufferTextureFormat::RGBA8, FramebufferTextureFormat::RED_INTEGER, FramebufferTextureFormat::depth };
 		fbSpec.Width = 1600;
 		fbSpec.Height = 900;
 		m_Framebuffer = Framebuffer::Create(fbSpec);
@@ -140,6 +140,23 @@ namespace Reptile {
 		// Update scene
 		m_ActiveScene->OnUpdateEditor(ts,m_EditorCamera);
 
+		auto[mouseXPos, mouseYPos] = ImGui::GetMousePos();
+		mouseXPos -= m_ViewportBounds[0].x;
+		mouseYPos -= m_ViewportBounds[0].y;
+
+		glm::vec2 viewportSize = m_ViewportBounds[1] - m_ViewportBounds[0];
+		mouseYPos = viewportSize.y - mouseYPos;
+
+		int mouseX = (int)mouseXPos;
+		int mouseY = (int)mouseYPos;
+
+		if (mouseX >= 0 && mouseY >= 0 && mouseY < m_ViewportSize.y && mouseX < m_ViewportSize.x)
+		{
+			int pixelData = m_Framebuffer->ReadPixel(1, mouseX, mouseY);
+			RP_CORE_WARN("pixel Data  = {0}", pixelData);
+		}
+
+
 		m_Framebuffer->Unbind();
 	}
 
@@ -237,6 +254,8 @@ namespace Reptile {
 		ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2{ 0, 0 });
 		ImGui::Begin("Viewport");
 
+		auto viewportOffset = ImGui::GetCursorPos();
+
 		m_ViewportFocused = ImGui::IsWindowFocused();
 		m_ViewportHovered = ImGui::IsWindowHovered();
 		Application::Get().GetImGuiLayer()->BlockEvents(!m_ViewportFocused && !m_ViewportHovered);
@@ -245,8 +264,17 @@ namespace Reptile {
 		m_ViewportSize = { viewportPanelSize.x, viewportPanelSize.y };
 
 		//ImVec2 viewportPos = ImGui::GetCursorScreenPos();
-		uint32_t textureID = m_Framebuffer->GetColorAttachmentRendererID(1);
+		uint32_t textureID = m_Framebuffer->GetColorAttachmentRendererID();
 		ImGui::Image((void*)textureID, ImVec2{ m_ViewportSize.x, m_ViewportSize.y }, ImVec2{ 0, 1 }, ImVec2{ 1, 0 });
+
+		auto windowSize = ImGui::GetWindowSize();
+		ImVec2 minBound = ImGui::GetWindowPos();
+		minBound.x += viewportOffset.x;
+		minBound.y += viewportOffset.y;
+
+		ImVec2 maxBound = { minBound.x + windowSize.x, minBound.y + windowSize.y };
+		m_ViewportBounds[0] = { minBound.x, minBound.y };
+		m_ViewportBounds[1] = { maxBound.x, maxBound.y };
 
 		// Gizmos
 		Entity selectedEntity = m_SceneHierarchyPanel.GetSelectedEntity();
